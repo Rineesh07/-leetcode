@@ -1,23 +1,26 @@
 class Solution:
     def pivotInteger(self, n: int) -> int:
-        a = [0]
-        b = []
-        for i in range(1,n+1):
-            a.append(i)
-        for i in range(1,n+1):
-            b.append(i)
+        arr = []
         prefix = []
-        suffix = []
-        rs = 0 
-        ss = sum(a) 
-        for i in range(n):
-            rs += b[i]
-            prefix.append(rs)
-        for i in range(n):
-            ss -= a[i]
-            suffix.append(ss)
-        print(prefix,suffix)
-        for i in range(n):
+        i = 1
+        while i < n + 1:
+            arr.append(i)
+            i += 1
+        print(arr)
+        left_sum = 0 
+        right_sum = sum(arr)
+        suffix = [right_sum]
+        for num in arr:
+            left_sum += num
+            prefix.append(left_sum)
+        for num in arr:
+            right_sum -= num
+            suffix.append(right_sum)
+        suffix = suffix[:n]
+        for i in range(n): 
             if prefix[i] == suffix[i]:
                 return i + 1
         return -1
+        
+
+
